@@ -37,14 +37,18 @@ jobs:
     steps:
     - name: Validate Confirmation
       run: |
-        if [ "${{ github.event.inputs.confirm_destroy }}" != "DESTROY" ]; then
+        if [ "${GITHUB_EVENT_INPUTS_CONFIRM_DESTROY}" != "DESTROY" ]; then
           echo "❌ Destruction not confirmed. Please type 'DESTROY' to proceed."
           exit 1
         fi
         echo "✅ Destruction confirmed. Proceeding..."
+      env:
+        GITHUB_EVENT_INPUTS_CONFIRM_DESTROY: ${{ github.event.inputs.confirm_destroy }}
 
     - name: Checkout
       uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
 
     - name: Terraform fmt check
       uses: dflook/terraform-github-actions/terraform-fmt-check@7a9d257a248c7357c1b1af7f09ff5fef8e0abb78 # v2.2.2

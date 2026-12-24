@@ -37,6 +37,8 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      with:
+        persist-credentials: false
 
     - name: Terraform fmt check
       uses: dflook/terraform-github-actions/terraform-fmt-check@7a9d257a248c7357c1b1af7f09ff5fef8e0abb78 # v2.2.2
@@ -65,14 +67,18 @@ jobs:
 
     - name: Comment Results
       uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+      env:
+        INSTANCE_IP: ${{ steps.output.outputs.instance_ip }}
+        INSTANCE_ID: ${{ steps.output.outputs.instance_id }}
+        INSTANCE_TYPE: ${{ steps.output.outputs.instance_type }}
       with:
         script: |
           const output = `### 🚀 Infrastructure Deployed Successfully!
 
           **Instance Details:**
-          - **IP**: ${{ steps.output.outputs.instance_ip }}
-          - **ID**: ${{ steps.output.outputs.instance_id }}
-          - **Type**: ${{ steps.output.outputs.instance_type }}
+          - **IP**: ${process.env.INSTANCE_IP}
+          - **ID**: ${process.env.INSTANCE_ID}
+          - **Type**: ${process.env.INSTANCE_TYPE}
 
           **Next Steps:**
           \`\`\`bash
