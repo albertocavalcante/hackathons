@@ -1,6 +1,6 @@
-# CLAUDE.md - Hackathons Monorepo
+# AGENTS.md - Hackathons Monorepo
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this hackathons monorepo.
+This file provides guidance to coding agents when working with code in this hackathons monorepo.
 
 **📚 Quick Navigation**: [📖 Repository README](./README.md) • [🔧 GitHub Actions Setup](./.github/README.md) • [🚀 Modular Hackathon](./2025-06-29-modular-hack-weekend/README.md)
 
@@ -13,10 +13,10 @@ This is a monorepo for various hackathons and experimental projects, with each e
 ```text
 hackathons/ (monorepo root)
 ├── MODULE.bazel                              # Bazel workspace configuration
-├── CLAUDE.md                                 # This file - general monorepo guidance
+├── AGENTS.md                                 # This file - general monorepo guidance
 ├── README.md                                 # Public-facing repository documentation
 ├── 2025-06-29-modular-hack-weekend/         # Modular AI hackathon project
-│   ├── CLAUDE.md                             # Project-specific Claude guidance
+│   ├── AGENTS.md                             # Project-specific Claude guidance
 │   ├── README.md                             # Project documentation
 │   ├── Makefile                              # Project automation
 │   ├── infrastructure/                       # Terraform infrastructure
@@ -53,7 +53,7 @@ The repository integrates with VS Code multi-root workspaces:
 
 - **Common Patterns**: Reuse successful patterns across hackathons
 - **Shared Infrastructure**: Common infrastructure patterns in separate projects
-- **Documentation**: Each project maintains its own CLAUDE.md with specific guidance
+- **Documentation**: Each project maintains its own AGENTS.md with specific guidance
 - **Version Control**: Individual project evolution while maintaining monorepo benefits
 
 ## Working with Specific Projects
@@ -67,7 +67,7 @@ The repository integrates with VS Code multi-root workspaces:
 When working on a specific project:
 
 1. **Change Directory**: Navigate to the specific project directory
-2. **Read Project CLAUDE.md**: Each project has specific guidance and setup instructions
+2. **Read Project AGENTS.md**: Each project has specific guidance and setup instructions
 3. **Use Project Tools**: Each project may have its own Makefile, scripts, and workflows
 4. **Respect Project Scope**: Keep changes isolated to the specific project unless making monorepo improvements
 
@@ -78,7 +78,7 @@ When working on a specific project:
 cd 2025-06-29-modular-hack-weekend
 
 # Read project-specific guidance
-cat CLAUDE.md
+cat AGENTS.md
 
 # Use project-specific automation
 make help
@@ -92,7 +92,7 @@ When adding a new hackathon or project:
 
 1. **Create Dated Directory**: Use format `YYYY-MM-DD-event-name`
 2. **Copy Template Structure**: Base on existing successful project
-3. **Create Project CLAUDE.md**: Specific guidance for the new project
+3. **Create Project AGENTS.md**: Specific guidance for the new project
 4. **Update Root Documentation**: Add project to this file and root README.md
 5. **Maintain Isolation**: Ensure new project doesn't interfere with existing ones
 
@@ -216,7 +216,7 @@ git ls-remote --tags https://github.com/terraform-linters/tflint-ruleset-azurerm
 
 - **Backup Strategy**: Each project should implement appropriate backup
 - **State Recovery**: Infrastructure projects should use remote state
-- **Rollback Procedures**: Document rollback steps in project CLAUDE.md
+- **Rollback Procedures**: Document rollback steps in project AGENTS.md
 
 ## Contributing Guidelines
 

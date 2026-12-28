@@ -6,7 +6,7 @@
 
 # Documentation files - merge intelligently to combine changes
 *.md merge=union
-CLAUDE.md merge=union
+AGENTS.md merge=union
 README.md merge=union
 
 # Configuration files that should merge cleanly

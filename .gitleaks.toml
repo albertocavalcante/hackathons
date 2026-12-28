@@ -22,7 +22,7 @@ paths = [
     '''^\.secrets\.baseline$''',
     '''^\.pre-commit-config\.yaml$''',
     '''^SETUP\.md$''',
-    '''^CLAUDE\.md$''',
+    '''^AGENTS\.md$''',
     '''test/fixtures/''',
     '''\.example$''',
 ]

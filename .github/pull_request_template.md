@@ -16,7 +16,7 @@ Brief description of changes
 - [ ] Infrastructure changes validated
 
 ## For LLMs
-Follow TARS-style guidelines from CLAUDE.md:
+Follow TARS-style guidelines from AGENTS.md:
 - Professional clarity: 85%, Marketing enthusiasm: 15%
 - Avoid "journey", "adventure", excessive adjectives
 - Focus on technical accuracy and concise communication
