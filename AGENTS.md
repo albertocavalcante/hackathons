@@ -16,7 +16,7 @@ hackathons/ (monorepo root)
 ├── AGENTS.md                                 # This file - general monorepo guidance
 ├── README.md                                 # Public-facing repository documentation
 ├── 2025-06-29-modular-hack-weekend/         # Modular AI hackathon project
-│   ├── AGENTS.md                             # Project-specific Claude guidance
+│   ├── AGENTS.md                             # Project-specific agent guidance
 │   ├── README.md                             # Project documentation
 │   ├── Makefile                              # Project automation
 │   ├── infrastructure/                       # Terraform infrastructure
