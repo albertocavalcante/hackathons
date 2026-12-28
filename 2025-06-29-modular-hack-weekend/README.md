@@ -2,7 +2,7 @@
 
 A comprehensive project focusing on Modular AI Platform technologies, MAX inference optimization, Mojo programming, and cloud GPU infrastructure for high-performance AI workloads.
 
-**[← Back to Hackathons Repository](../README.md)** • **[Development Guide](./CLAUDE.md)**
+**[← Back to Hackathons Repository](../README.md)** • **[Development Guide](./AGENTS.md)**
 
 ---
 
@@ -313,7 +313,7 @@ make status
 
 ### Repository Links
 - **[Hackathons Mono Repo](../README.md)**: Main repository overview
-- **[Development Guide](./CLAUDE.md)**: Detailed development guidance
+- **[Development Guide](./AGENTS.md)**: Detailed development guidance
 - **[Infrastructure Code](./infrastructure/)**: Terraform configuration files
 
 ---

@@ -1,8 +1,8 @@
-# CLAUDE.md - Modular AI Hackathon (June 29, 2025)
+# AGENTS.md - Modular AI Hackathon (June 29, 2025)
 
-This file provides guidance to Claude Code (claude.ai/code) when working with this specific hackathon project within the hackathons mono repository.
+This file provides guidance to coding agents when working with this specific hackathon project within the hackathons mono repository.
 
-**🏠 [← Hackathons Repository](../README.md)** • **[📖 Project README](./README.md)** • **[🤖 Mono Repo Guidance](../CLAUDE.md)** • **[🔧 CI/CD Setup](../.github/README.md)**
+**🏠 [← Hackathons Repository](../README.md)** • **[📖 Project README](./README.md)** • **[🤖 Mono Repo Guidance](../AGENTS.md)** • **[🔧 CI/CD Setup](../.github/README.md)**
 
 **📁 Project Location**: `hackathons/2025-06-29-modular-hack-weekend/`  
 **⚠️ Working Directory**: All commands in this file assume you're in this project directory
@@ -16,7 +16,7 @@ This hackathon project focuses on Modular AI technologies, specifically designed
 - **terraform-provider-lambda**: Terraform provider for cloud.lambda.ai GPU infrastructure
 - **fork-tinygrad**: Deep learning framework
 
-**Important**: All GPU computations must run on **cloud.lambda.ai** infrastructure. The terraform-provider-lambda handles provisioning and managing these cloud GPU resources for the hackathon workloads.
+**Important**: All GPU computations must run on **cloud.lambda.ai** infrastructure. The Terraform in `infrastructure/` provisions and manages them with the `elct9620/lambdalabs` provider.
 
 ## Workspace Structure
 
@@ -25,10 +25,10 @@ This project is part of a mono repository structure. The VS Code workspace (`mod
 ```text
 hackathons/                                    # Mono repo root
 ├── MODULE.bazel                               # Bazel workspace configuration
-├── CLAUDE.md                                  # General mono repo guidance
+├── AGENTS.md                                  # General mono repo guidance
 ├── README.md                                  # Mono repo documentation
 ├── 2025-06-29-modular-hack-weekend/          # This hackathon project
-│   ├── CLAUDE.md                              # This file - project-specific guidance
+│   ├── AGENTS.md                              # This file - project-specific guidance
 │   ├── README.md                              # Project documentation
 │   ├── Makefile                               # Project automation (Terraform)
 │   ├── infrastructure/                        # Terraform infrastructure code
@@ -131,7 +131,7 @@ Whisper        →    GPU Instance Setup   →   Model Loading    →   Results
 ### Cross-Project Integration Points
 
 - **Data Flow**: Audio → Whisper (cloud GPU) → Text → MAX/Mojo processing (cloud GPU)
-- **Infrastructure**: terraform-provider-lambda manages cloud.lambda.ai GPU resources
+- **Infrastructure**: Terraform in `infrastructure/` manages cloud.lambda.ai GPU resources
 - **Performance Layer**: Mojo kernels optimized for cloud.lambda.ai GPU hardware
 - **Training Pipeline**: TinyGrad distributed across provisioned GPU instances
 - **Resource Management**: Automatic scaling and teardown of cloud GPU resources
@@ -143,7 +143,7 @@ Whisper        →    GPU Instance Setup   →   Model Loading    →   Results
 1. **Cross-Repository Development**: Work across multiple forked projects simultaneously
 2. **Cloud-First GPU Development**: All GPU workloads target cloud.lambda.ai infrastructure
 3. **Rapid Prototyping**: Leverage existing components from mature projects
-4. **Infrastructure-as-Code**: Use terraform-provider-lambda for GPU resource management
+4. **Infrastructure-as-Code**: Use the Terraform in `infrastructure/` for GPU resource management
 5. **Integration Focus**: Emphasis on connecting different AI/ML tools via cloud APIs
 6. **Performance Optimization**: Use Mojo/MAX for production-grade inference on cloud GPUs
 
@@ -153,8 +153,8 @@ Whisper        →    GPU Instance Setup   →   Model Loading    →   Results
 # Navigate to this project directory (from mono repo root)
 cd 2025-06-29-modular-hack-weekend
 
-# Work on hackathon branch
-git checkout modular-hackathon-jun-2025
+# Work on a short-lived branch, then open a pull request and squash merge
+git switch -c <type>/<short-name>
 
 # Coordinate changes across workspace
 # Changes to fork-* directories should be committed to their respective repos
@@ -216,7 +216,7 @@ terraform destroy -auto-approve # Clean up resources
 - Integration code belongs in this hackathon repository
 - Document cross-project dependencies clearly
 - Test integration points thoroughly
-- **GPU Resource Management**: Always use terraform-provider-lambda for cloud.lambda.ai provisioning
+- **GPU Resource Management**: Always provision cloud.lambda.ai resources through `infrastructure/`
 - **Cost Optimization**: Implement proper resource cleanup to avoid unnecessary cloud charges
 
 ### Platform Support
@@ -243,7 +243,7 @@ sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(l
 sudo apt-get update && sudo apt-get install terraform
 
 # Set up cloud.lambda.ai credentials
-export LAMBDA_CLOUD_API_KEY="your-api-key"
+export LAMBDALABS_API_KEY="your-api-key"
 
 # Install other dependencies as needed per project
 ```
@@ -267,7 +267,7 @@ export LAMBDA_CLOUD_API_KEY="your-api-key"
 
 ## Security Considerations
 
-- Never commit secrets, API keys, or tokens (especially LAMBDA_CLOUD_API_KEY)
+- Never commit secrets, API keys, or tokens (especially LAMBDALABS_API_KEY)
 - Use environment variables or secure credential management for cloud.lambda.ai access
 - Be mindful of model licensing when using pre-trained models
 - Follow security best practices for cloud deployments

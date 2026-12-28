@@ -9,7 +9,7 @@ hackathons/
 ├── .github/workflows/              # CI/CD automation (GitHub requirement)
 ├── .github/scripts/                # Shared automation scripts
 ├── 2025-06-29-modular-hack-weekend/ # Modular AI hackathon project
-├── CLAUDE.md                       # Development guidance for AI tools
+├── AGENTS.md                       # Development guidance for AI tools
 ├── .gitattributes                  # Merge strategies for seamless rebases
 ├── .gitconfig                      # Enhanced git configuration
 └── README.md                       # This file
@@ -54,7 +54,7 @@ Each project includes a VS Code workspace file that integrates:
 ```text
 YYYY-MM-DD-event-name/
 ├── README.md                    # Project overview and setup
-├── CLAUDE.md                    # AI development guidance
+├── AGENTS.md                    # AI development guidance
 ├── Makefile                     # Project automation
 ├── infrastructure/              # Cloud infrastructure code
 ├── *.code-workspace            # VS Code workspace integration
@@ -65,4 +65,4 @@ YYYY-MM-DD-event-name/
 
 **Getting started?** Navigate to a project directory and follow its README.  
 **Adding a project?** Use the dated directory format and project template structure.  
-**Need help?** Check project documentation or [CLAUDE.md](./CLAUDE.md) for development guidance.
+**Need help?** Check project documentation or [AGENTS.md](./AGENTS.md) for development guidance.

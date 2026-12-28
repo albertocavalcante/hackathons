@@ -2,7 +2,7 @@
 
 This directory contains GitHub Actions workflows for automated Terraform infrastructure management with Terraform Cloud integration.
 
-**🏠 [← Hackathons Repository](../README.md)** • **[🤖 Claude Guidance](../CLAUDE.md)** • **[🚀 Modular Hackathon](../2025-06-29-modular-hack-weekend/README.md)**
+**🏠 [← Hackathons Repository](../README.md)** • **[🤖 Agent Guidance](../AGENTS.md)** • **[🚀 Modular Hackathon](../2025-06-29-modular-hack-weekend/README.md)**
 
 ## 🏗️ Workflow Overview
 
